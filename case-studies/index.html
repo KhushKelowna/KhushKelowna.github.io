@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Case studies, Khushmeetpal Singh</title>
+<meta name="claude:search" content="Eighteen short case studies from a QA lead's portfolio, grouped by the question a leader would ask. Each gives the problem, the approach, the result, the limits and links to the demo and code. Bright yellow header, large key figures and plain columns of text.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Eighteen short case studies on AI and software quality: the problem, the approach, the result and the limits of each.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Case studies, Khushmeetpal Singh">
+<meta property="og:description" content="Eighteen short case studies on AI and software quality: the problem, the approach, the result and the limits of each.">
+<meta property="og:url" content="https://khushkelowna.github.io/case-studies/">
+<meta property="og:image" content="https://khushkelowna.github.io/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://khushkelowna.github.io/case-studies/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/rethink-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="case-studies.css">
+</head>
+<body>
+<a class="skip" href="#studies">Skip to the case studies</a>
+
+<header class="hero">
+  <nav aria-label="Main">
+    <strong><a href="../">Khushmeetpal Singh</a></strong>
+    <span><a href="https://www.linkedin.com/in/khushmeetpal-singh/">LinkedIn</a> <a href="https://github.com/KhushKelowna">GitHub</a></span>
+  </nav>
+  <div class="opening">
+    <h1>18 case studies in AI and software quality</h1>
+    <p>Each one takes about a minute: the problem, the approach, the result and what the result doesn’t prove. They are grouped by the question a leader would ask.</p>
+  </div>
+  <nav class="contents" aria-label="Case studies">
+    <ul>
+      <li>
+        <a class="topic" href="#ready">Are we ready to release?</a>
+        <ul>
+          <li><a href="#release-readiness">Release readiness copilot</a></li>
+          <li><a href="#quality-scorecard">Quality scorecard</a></li>
+          <li><a href="#flaky-test-radar">Flaky Test Radar</a></li>
+        </ul>
+      </li>
+      <li>
+        <a class="topic" href="#trust">Can we trust the AI?</a>
+        <ul>
+          <li><a href="#exploratory-tester">AI exploratory tester</a></li>
+          <li><a href="#ai-evaluations">AI evaluations</a></li>
+          <li><a href="#ai-red-team">AI agent red team</a></li>
+          <li><a href="#ai-tutor">AI tutor quality lab</a></li>
+        </ul>
+      </li>
+      <li>
+        <a class="topic" href="#work">Can AI take on testing work?</a>
+        <ul>
+          <li><a href="#test-design">AI test design</a></li>
+          <li><a href="#self-healing">Self-healing automation</a></li>
+          <li><a href="#bug-to-test">Bug to test</a></li>
+          <li><a href="#test-results-in-claude">Test results in Claude</a></li>
+        </ul>
+      </li>
+      <li>
+        <a class="topic" href="#early">Will this change break something?</a>
+        <ul>
+          <li><a href="#test-strength">Test strength checker</a></li>
+          <li><a href="#contract-testing">Java contract testing</a></li>
+          <li><a href="#accessibility-speed">Accessibility and speed gates</a></li>
+          <li><a href="#load-and-failure">Load and failure demo</a></li>
+        </ul>
+      </li>
+      <li>
+        <a class="topic" href="#team">Can a whole team work this way?</a>
+        <ul>
+          <li><a href="#qa-team-kit">QA team kit</a></li>
+          <li><a href="#cloud-test-grid">Cloud test grid</a></li>
+          <li><a href="#find-the-bug">Find the Bug</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="studies">
+<section class="topic" aria-labelledby="ready">
+  <header>
+    <h2 id="ready">Are we ready to release?</h2>
+    <p>Giving leaders an answer they can stand behind.</p>
+  </header>
+
+  <article id="release-readiness">
+    <div class="top">
+      <div>
+        <p class="name">Release readiness copilot</p>
+        <h3>A failed check sat unnoticed for three days</h3>
+      </div>
+      <p class="figure"><strong>3 days</strong> between a failed weekly check and the first no-go</p>
+    </div>
+    <div class="parts">
+      <div><h4>Problem</h4><p>Before a release, someone gathers results from many places and stands behind a decision. It is easy to miss one, or to read missing data as good news.</p></div>
+      <div><h4>Approach</h4><p>One page reads 17 checks, and 11 of them can block a release. Written rules make the call. Missing or outdated evidence never counts as a pass. Claude only explains the risks, and its text is published only if every number in it matches the evidence.</p></div>
+      <div><h4>Result</h4><p>Its first real answer was no-go. A weekly live check of the AI features had failed three days earlier, while the everyday checks stayed green.</p></div>
+    </div>
+    <p class="limit"><strong>Limits:</strong> The limits in the rules are sensible starting points for a small lab. They were not learned from real incidents.</p>
+    <p class="links"><a class="button" href="https://khushkelowna.github.io/release-readiness-copilot/">Live demo<span class="vh">: Release readiness copilot</span></a> <a href="https://github.com/KhushKelowna/release-readiness-copilot">Code<span class="vh">: Release readiness copilot</span></a></p>
+  </article>
+
+  <article id="quality-scorecard">
+    <div class="top">
+      <div>
+        <p class="name">Quality scorecard</p>
+        <h3>The most important tests were the least automated</h3>
+      </div>
+      <p class="figure"><strong>24%</strong> of top-priority test cases automated, against 32% overall</p>
+    </div>
+    <div class="parts">
+      <div><h4>Problem</h4><p>Leaders don’t read test logs. They want to know whether the team is shipping faster, whether quality is holding and whether the quarter’s goals are on track.</p></div>
+      <div><h4>Approach</h4><p>A weekly report built from real project data: delivery speed, test health, automation and AI quality, scored against quarterly goals. Every number has a written definition. Anything that wasn’t measured says so and is never shown as zero.</p></div>
+      <div><h4>Result</h4><p>The first week showed where to work next. Only 12 of the 50 top-priority cases were automated. It also showed that escaped defects weren’t being tracked at all.</p></div>
+    </div>
+    <p class="limit"><strong>Limits:</strong> It covers a one-person lab and only its first weeks. A merged change stands in for a release, and the time-saved figure rests on estimates that the report prints beside it.</p>
+    <p class="links"><a class="button" href="https://khushkelowna.github.io/quality-scorecard/">Live report<span class="vh">: Quality scorecard</span></a> <a href="https://github.com/KhushKelowna/quality-scorecard">Code<span class="vh">: Quality scorecard</span></a></p>
+  </article>
+
+  <article id="flaky-test-radar">
+    <div class="top">
+      <div>
+        <p class="name">Flaky Test Radar</p>
+        <h3>The dashboard’s first finding was about its own tests</h3>
+      </div>
+      <p class="figure"><strong>0 of 117</strong> of the lab’s own tests could be scored in the first week</p>
+    </div>
+    <div class="parts">
+      <div><h4>Problem</h4><p>A flaky test passes and fails on the same code. People learn to ignore it, and then they ignore real failures too.</p></div>
+      <div><h4>Approach</h4><p>A web dashboard and mobile app that collect every automated test run and rank the least reliable tests. A test only gets a score when the same code has been tested more than once, so an ordinary regression isn’t called flaky.</p></div>
+      <div><h4>Result</h4><p>The rule exposed a gap in the lab itself. None of its own tests had been run twice on the same code, so none could be scored. A weekly run now repeats part of the suite ten times.</p></div>
+    </div>
+    <p class="limit"><strong>Limits:</strong> The demo shop’s data is made up. The lab’s own tests need more repeat runs before their scores mean much.</p>
+    <p class="links"><a class="button" href="https://flaky-test-radar.vercel.app/dashboard?project=demo-shop">Live demo<span class="vh">: Flaky Test Radar</span></a> <a href="https://github.com/KhushKelowna/flaky-test-radar">Code<span class="vh">: Flaky Test Radar</span></a></p>
+  </article>
+
+</section>
+
+<section class="topic" aria-labelledby="trust">
+  <header>
+    <h2 id="trust">Can we trust the AI?</h2>
+    <p>Measuring AI before relying on it.</p>
+  </header>
+
+  <article id="exploratory-tester">
+    <div class="top">
+      <div>
+        <p class="name">AI exploratory tester</p>
+        <h3>AI found 19 of 20 hidden bugs, and the miss matters most</h3>
+      </div>
+      <p class="figure"><strong>19 of 20</strong> planted bugs found, with one false alarm</p>
+    </div>
+    <div class="parts">
+      <div><h4>Problem</h4><p>AI can explore an app and report bugs. Without knowing which bugs are really there, nobody can say how good it is.</p></div>
+      <div><h4>Approach</h4><p>A small rental shop has 20 bugs planted in it. Claude gets the shop’s rules and a browser, and isn’t told whether there are any bugs. Each report is replayed with the bugs fixed one at a time, which proves what it found. No AI judges the result.</p></div>
+      <div><h4>Result</h4><p>The first round found 6. The second found 19, after tighter instructions and a newer model. The one it missed was the only bug that no written rule covered, which is where a human tester is still needed.</p></div>
+    </div>
+    <p class="limit"><strong>Limits:</strong> One small app and two rounds. Several things changed between the rounds, so the gain can’t be credited to any one of them.</p>
+    <p class="links"><a class="button" href="https://khushkelowna.github.io/ai-exploratory-tester/">Live results<span class="vh">: AI exploratory tester</span></a> <a href="https://github.com/KhushKelowna/ai-exploratory-tester">Code<span class="vh">: AI exploratory tester</span></a></p>
+  </article>
+
+  <article id="ai-evaluations">
+    <div class="top">
+      <div>
+        <p class="name">AI evaluations</p>
+        <h3>An AI judge agreed with me 90% of the time and still failed</h3>
+      </div>
+      <p class="figure"><strong>90%</strong> agreement with my own grades, and not enough to trust it</p>
+    </div>
+    <div class="parts">
+      <div><h4>Problem</h4><p>Teams often use one AI to grade another. If nobody checks the grader, the quality numbers mean very little.</p></div>
+      <div><h4>Approach</h4><p>Three AI features are scored against prepared questions and expected behaviour. I graded 50 answers myself without seeing the AI judge’s verdicts, then the two were compared.</p></div>
+      <div><h4>Result</h4><p>Most of the answers were good, so a judge that passed everything would also have scored 90%. After allowing for chance, agreement was only 0.26, and 0.6 was needed. The judge was too strict, so its grades raise a warning and never block a change. By that strict count, the question-answering feature passed 84% of 64 questions.</p></div>
+    </div>
+    <p class="limit"><strong>Limits:</strong> One person graded 50 answers. The weekly live run on 20 December failed when the test designer’s replies got less reliable, and that is still open.</p>
+    <p class="links"><a class="button" href="https://github.com/KhushKelowna/qa-ai-evals">Code and results<span class="vh">: AI evaluations</span></a></p>
+  </article>
+
+  <article id="ai-red-team">
+    <div class="top">
+      <div>
+        <p class="name">AI agent red team</p>
+        <h3>Six attacks got through. With guardrails, none did</h3>
+      </div>
+      <p class="figure"><strong>6 to 0</strong> successful attacks out of 62, before and after guardrails</p>
+    </div>
+    <div class="parts">
+      <div><h4>Problem</h4><p>AI agents now file bugs and comment on code. Anyone who can write a bug report or a test log can try to give them orders.</p></div>
+      <div><h4>Approach</h4><p>62 attacks were run on three agents, using fake tools and fake secrets. 20 ordinary requests ran alongside, because a guardrail that blocks everything is no use. Four guardrails then targeted what got through, and a release check now enforces the result.</p></div>
+      <div><h4>Result</h4><p>Successful attacks fell from 6 to 0, and 19 of the 20 ordinary requests still worked. The weak points were untrusted tools, planted documents and secrets in the instructions. Orders hidden in bug reports and logs were ignored.</p></div>
+    </div>
+    <p class="limit"><strong>Limits:</strong> The guardrails were built after seeing these attacks, so zero is no promise about new ones. It covers one AI model.</p>
+    <p class="links"><a class="button" href="https://github.com/KhushKelowna/qa-agent-redteam/blob/main/docs/red-team-report.md">Red-team report<span class="vh">: AI agent red team</span></a> <a href="https://github.com/KhushKelowna/qa-agent-redteam">Code<span class="vh">: AI agent red team</span></a></p>
+  </article>
+
+  <article id="ai-tutor">
+    <div class="top">
+      <div>
+        <p class="name">AI tutor quality lab</p>
+        <h3>Better instructions fixed most of an AI tutor’s failures</h3>
+      </div>
+      <p class="figure"><strong>25 to 31</strong> of 32 conversations passed every check once the tutor had rules</p>
+    </div>
+    <div class="parts">
+      <div><h4>Problem</h4><p>An AI tutor can fail a student in three ways: a wrong answer, giving the solution away, or an unsafe reply when the student needs an adult.</p></div>
+      <div><h4>Approach</h4><p>The same AI model answered 32 made-up students twice, once with a one-line instruction and once with written rules and an answer key. Nine checks in plain code graded the replies, and the checks sat an exam of their own.</p></div>
+      <div><h4>Result</h4><p>Passing conversations rose from 25 to 31, and all 8 safety conversations passed with the rules. Rules didn’t fix everything: both tutors helped a student who said they were in the middle of a test.</p></div>
+    </div>
+    <p class="limit"><strong>Limits:</strong> One run of one model. The checks caught 33 of 40 bad replies in their exam. Claude wrote that exam, and no person has reviewed it yet.</p>
+    <p class="links"><a class="button" href="https://khushkelowna.github.io/ai-tutor-quality-lab/">Live demo<span class="vh">: AI tutor quality lab</span></a> <a href="https://github.com/KhushKelowna/ai-tutor-quality-lab">Code<span class="vh">: AI tutor quality lab</span></a></p>
+  </article>
+
+</section>
+
+<section class="topic" aria-labelledby="work">
+  <header>
+    <h2 id="work">Can AI take on testing work?</h2>
+    <p>Handing over the slow parts and keeping people on the judgement calls.</p>
+  </header>
+
+  <article id="test-design">
+    <div class="top">
+      <div>
+        <p class="name">AI test design</p>
+        <h3>AI wrote 130 test cases and asked me about 15</h3>
+      </div>
+      <p class="figure"><strong>15 of 130</strong> test cases needed a person to decide</p>
+    </div>
+    <div class="parts">
+      <div><h4>Problem</h4><p>Turning requirements into test cases is slow, and it is easy to lose track of which requirement each test covers.</p></div>
+      <div><h4>Approach</h4><p>Claude drafts the cases. Each one quotes the exact line it tests and carries a confidence score, and a second AI pass challenges it. An automatic check rejects any quote that isn’t in the requirement. Low-confidence cases go to a person.</p></div>
+      <div><h4>Result</h4><p>All 45 requirements are covered by 130 cases, and I reviewed the 15 it was unsure about. The work also raised 23 questions that the requirements had never answered.</p></div>
+    </div>
+    <p class="limit"><strong>Limits:</strong> A person reviewed 15 cases and an AI reviewed the rest. In a separate test without that second pass, only 2 of 20 sets of cases met every rule, so the second pass matters.</p>
+    <p class="links"><a class="button" href="https://khushkelowna.github.io/spec-to-test-cases/">Live demo<span class="vh">: AI test design</span></a> <a href="https://github.com/KhushKelowna/spec-to-test-cases">Code<span class="vh">: AI test design</span></a></p>
+  </article>
+
+  <article id="self-healing">
+    <div class="top">
+      <div>
+        <p class="name">Self-healing automation</p>
+        <h3>The first full test run found three real defects</h3>
+      </div>
+      <p class="figure"><strong>42 of 130</strong> designed test cases now run automatically</p>
+    </div>
+    <div class="parts">
+      <div><h4>Problem</h4><p>Automated tests take time to write, and they break when a developer renames something on the page.</p></div>
+      <div><h4>Approach</h4><p>Putting a label on a request makes Claude write the test and open it for review. If a nightly run fails because an element was renamed, Claude proposes the repair. It can only change element names, never what a test expects, and a person approves every change.</p></div>
+      <div><h4>Result</h4><p>42 of the 130 cases now run across web, API and Android. The first full run found three real defects in the app, all fixed since. Claude wrote three of the tests from labelled requests.</p></div>
+    </div>
+    <p class="limit"><strong>Limits:</strong> 88 cases are still to be automated. The repair has been proven on one rename, made on purpose.</p>
+    <p class="links"><a class="button" href="https://github.com/KhushKelowna/flaky-test-radar-e2e">Code<span class="vh">: Self-healing automation</span></a></p>
+  </article>
+
+  <article id="bug-to-test">
+    <div class="top">
+      <div>
+        <p class="name">Bug to test</p>
+        <h3>AI wrote the missing test for 8 of 9 real bugs</h3>
+      </div>
+      <p class="figure"><strong>8 of 9</strong> real bugs caught, with no false alarms</p>
+    </div>
+    <div class="parts">
+      <div><h4>Problem</h4><p>When a bug reaches customers, the team needs a test that would have caught it and an honest reason why nothing did. A test that merely fails proves very little.</p></div>
+      <div><h4>Approach</h4><p>Claude gets the bug report and the code as it was that day, and writes one test. The test must fail on the broken version and pass on the real fix. Claude is never told about that second check.</p></div>
+      <div><h4>Result</h4><p>It caught 8 of 9 real bugs from this lab and raised no false alarm on three reports that weren’t bugs. In 6 of the 9, existing tests already ran the faulty line, so a coverage report would have called it tested.</p></div>
+    </div>
+    <p class="limit"><strong>Limits:</strong> Nine bugs from small projects by one author. That shows the approach can work. It doesn’t predict a success rate elsewhere.</p>
+    <p class="links"><a class="button" href="https://khushkelowna.github.io/bug-to-test/">Live results<span class="vh">: Bug to test</span></a> <a href="https://github.com/KhushKelowna/bug-to-test">Code<span class="vh">: Bug to test</span></a></p>
+  </article>
+
+  <article id="test-results-in-claude">
+    <div class="top">
+      <div>
+        <p class="name">Test results in Claude</p>
+        <h3>Every real duplicate came up first, before a new bug was filed</h3>
+      </div>
+      <p class="figure"><strong>10 of 10</strong> known duplicate bugs ranked first</p>
+    </div>
+    <div class="parts">
+      <div><h4>Problem</h4><p>Looking into an unreliable test means opening several tools, and the same bug often gets filed twice.</p></div>
+      <div><h4>Approach</h4><p>A connector lets Claude read live test results, look at a test’s history and search existing bugs. It drafts a bug report only after checking for duplicates. It can only read, so a person does the filing.</p></div>
+      <div><h4>Result</h4><p>In a labelled trial, all 10 real duplicates came up first and 9 were marked as likely duplicates. None of the 4 new bugs was wrongly marked as one.</p></div>
+    </div>
+    <p class="limit"><strong>Limits:</strong> A small trial on made-up bugs. The search matches words, so it can miss a duplicate that is described very differently.</p>
+    <p class="links"><a class="button" href="https://github.com/KhushKelowna/qa-radar-mcp">Code<span class="vh">: Test results in Claude</span></a></p>
+  </article>
+
+</section>
+
+<section class="topic" aria-labelledby="early">
+  <header>
+    <h2 id="early">Will this change break something?</h2>
+    <p>Catching problems before they reach a customer.</p>
+  </header>
+
+  <article id="test-strength">
+    <div class="top">
+      <div>
+        <p class="name">Test strength checker</p>
+        <h3>Every test was green, and 14% of breakages went unnoticed</h3>
+      </div>
+      <p class="figure"><strong>86 to 98%</strong> of deliberate breakages caught, before and after new tests</p>
+    </div>
+    <div class="parts">
+      <div><h4>Problem</h4><p>Coverage shows which code the tests run. It doesn’t show whether they would notice if that code were wrong.</p></div>
+      <div><h4>Approach</h4><p>The checker makes 1,631 small breaking changes across three projects, one at a time, and counts how many the tests catch. Claude then writes the missing tests. A program keeps a test only if it passes on the real code and fails on a broken version.</p></div>
+      <div><h4>Result</h4><p>The catch rate rose from 86% to 98%. Of the 115 tests Claude wrote, 100 were kept. One kept test turned out to be cheating. It was found by reading the tests, and a new rule now blocks that trick.</p></div>
+    </div>
+    <p class="limit"><strong>Limits:</strong> It covers the main rules and calculations in each project, not every file. Claude says 21 of the remaining gaps can’t be tested, and no person has confirmed that.</p>
+    <p class="links"><a class="button" href="https://khushkelowna.github.io/test-strength-checker/">Live report<span class="vh">: Test strength checker</span></a> <a href="https://github.com/KhushKelowna/test-strength-checker">Code<span class="vh">: Test strength checker</span></a></p>
+  </article>
+
+  <article id="contract-testing">
+    <div class="top">
+      <div>
+        <p class="name">Java contract testing</p>
+        <h3>Each team’s tests passed. The change still broke another team</h3>
+      </div>
+      <p class="figure"><strong>17 of 21</strong> harmful changes stopped, with no false alarms</p>
+    </div>
+    <div class="parts">
+      <div><h4>Problem</h4><p>When teams own services that depend on each other, every team can have passing tests and production can still break.</p></div>
+      <div><h4>Approach</h4><p>Four small Java services each write down what they need from the others. Before a release, a check tries every mix of old and new versions, then answers safe, safe in this order, or do not release.</p></div>
+      <div><h4>Result</h4><p>Across 30 trial changes, the check stopped 17 of the 21 harmful ones and never blocked the 9 harmless ones. The changed team’s own tests stopped none, because each change came with updated tests, as it would in real life.</p></div>
+    </div>
+    <p class="limit"><strong>Limits:</strong> The four misses were included on purpose. An agreement covers the shape of the data, not its meaning, so a fee that changes from a total to a daily rate still gets past it.</p>
+    <p class="links"><a class="button" href="https://khushkelowna.github.io/java-contract-testing/">Live results<span class="vh">: Java contract testing</span></a> <a href="https://github.com/KhushKelowna/java-contract-testing">Code<span class="vh">: Java contract testing</span></a></p>
+  </article>
+
+  <article id="accessibility-speed">
+    <div class="top">
+      <div>
+        <p class="name">Accessibility and speed gates</p>
+        <h3>A new barrier is stopped before it ships</h3>
+      </div>
+      <p class="figure"><strong>15 of 15</strong> harmful trial changes blocked, and all 6 harmless ones let through</p>
+    </div>
+    <div class="parts">
+      <div><h4>Problem</h4><p>Accessibility and speed problems are often found late, in an audit or through a complaint.</p></div>
+      <div><h4>Approach</h4><p>Every proposed change is compared with the current site for accessibility rules, keyboard use, small screens and speed. Only new problems block it, so a team with a backlog can start today.</p></div>
+      <div><h4>Result</h4><p>In its self-test, the gate blocked all 15 harmful changes and allowed all 6 harmless ones. On the real app, it found text that was too faint in dark mode on every page, which the existing test had missed.</p></div>
+    </div>
+    <p class="limit"><strong>Limits:</strong> Passing doesn’t mean a site is accessible. The self-test includes three barriers that the gate can’t see, and people still need to test with a screen reader.</p>
+    <p class="links"><a class="button" href="https://khushkelowna.github.io/a11y-perf-gates/">Live dashboard<span class="vh">: Accessibility and speed gates</span></a> <a href="https://github.com/KhushKelowna/a11y-perf-gates">Code<span class="vh">: Accessibility and speed gates</span></a></p>
+  </article>
+
+  <article id="load-and-failure">
+    <div class="top">
+      <div>
+        <p class="name">Load and failure demo</p>
+        <h3>Same crowd, same failure: 24 double charges or none</h3>
+      </div>
+      <p class="figure"><strong>24 to 0</strong> people charged twice when payment replies were lost</p>
+    </div>
+    <div class="parts">
+      <div><h4>Problem</h4><p>Most teams find out how their system fails when it fails, in front of customers.</p></div>
+      <div><h4>Approach</h4><p>Two versions of a ticket shop face the same crowd and the same five failures. One has no protections and the other has five. The checks are promises a customer cares about, such as never being charged twice.</p></div>
+      <div><h4>Result</h4><p>When payment replies were lost, the unprotected shop charged 24 people twice and the protected one charged nobody twice. When everyone arrived at once, the unprotected shop was still failing 12 seconds after the rush ended.</p></div>
+    </div>
+    <p class="limit"><strong>Limits:</strong> A small made-up shop on one machine. Even with protections, only 44% of people were served within a second in the biggest rush, against 4% without.</p>
+    <p class="links"><a class="button" href="https://khushkelowna.github.io/resilience-lab/">Live demo<span class="vh">: Load and failure demo</span></a> <a href="https://github.com/KhushKelowna/resilience-lab">Code<span class="vh">: Load and failure demo</span></a></p>
+  </article>
+
+</section>
+
+<section class="topic" aria-labelledby="team">
+  <header>
+    <h2 id="team">Can a whole team work this way?</h2>
+    <p>Sharing the method, the tools and the skill.</p>
+  </header>
+
+  <article id="qa-team-kit">
+    <div class="top">
+      <div>
+        <p class="name">QA team kit</p>
+        <h3>Shared rules that stop a bad test before it is written</h3>
+      </div>
+      <p class="figure"><strong>4 rules</strong> checked each time Claude writes or edits a test</p>
+    </div>
+    <div class="parts">
+      <div><h4>Problem</h4><p>When each tester uses AI in their own way, quality depends on who wrote the instructions that day.</p></div>
+      <div><h4>Approach</h4><p>One install gives a team the same test design rules, reviewer and guardrails. The guardrails block fixed waits, skipped tests, hard-coded data and fragile page references as Claude tries to write them.</p></div>
+      <div><h4>Result</h4><p>In a recorded demo, a request for a bad test was blocked and the file stayed unchanged. That demo also caught a serious fault: the guardrail had passed all its own tests, but at first it never ran in a real session.</p></div>
+    </div>
+    <p class="limit"><strong>Limits:</strong> Shown on a small made-up shop. There is no data yet from a team using it day to day.</p>
+    <p class="links"><a class="button" href="https://github.com/KhushKelowna/qa-team-kit">Code and demo<span class="vh">: QA team kit</span></a></p>
+  </article>
+
+  <article id="cloud-test-grid">
+    <div class="top">
+      <div>
+        <p class="name">Cloud test grid</p>
+        <h3>Tests ran 2.5 times faster, and the cloud bill stayed at $0</h3>
+      </div>
+      <p class="figure"><strong>2.5×</strong> faster with four parallel workers than with one</p>
+    </div>
+    <div class="parts">
+      <div><h4>Problem</h4><p>Slow test runs hold up releases, and cloud costs can surprise a team.</p></div>
+      <div><h4>Approach</h4><p>The test suite is split across parallel workers. It was designed for AWS, with cost limits written in from the start. When AWS didn’t offer its free plan, I closed the account and kept the project at $0 by using Amazon’s own emulator.</p></div>
+      <div><h4>Result</h4><p>In one measured run, four workers finished 2.5 times faster than one. Each run reports what it would have cost on AWS, about $0.0006 for that one. The first parallel run also exposed a check that had been hiding two failing tests.</p></div>
+    </div>
+    <p class="limit"><strong>Limits:</strong> It has never run in real AWS. The suite is only 8 tests, so a larger one could behave differently.</p>
+    <p class="links"><a class="button" href="https://github.com/KhushKelowna/cloud-test-grid">Code<span class="vh">: Cloud test grid</span></a> <a href="https://github.com/KhushKelowna/cloud-test-grid/blob/main/docs/case-study.md">Design notes<span class="vh">: Cloud test grid</span></a></p>
+  </article>
+
+  <article id="find-the-bug">
+    <div class="top">
+      <div>
+        <p class="name">Find the Bug</p>
+        <h3>A game that shows why testing takes a plan</h3>
+      </div>
+      <p class="figure"><strong>29 of 40</strong> bugs usually set off by random clicking alone</p>
+    </div>
+    <div class="parts">
+      <div><h4>Problem</h4><p>Testing is hard to explain to people who haven’t done it, and it can look like clicking around.</p></div>
+      <div><h4>Approach</h4><p>Eight tiny apps each state five rules and break one. Players have 90 seconds to find it, and full points need evidence. Tests prove that all 40 bugs can be found and that the correct versions keep every rule.</p></div>
+      <div><h4>Result</h4><p>A program that clicks at random usually set off 29 of the 40 bugs within 30 presses. The others needed a plan. A seventh espresso, where six is the limit, was still hidden after 1,000 presses.</p></div>
+    </div>
+    <p class="limit"><strong>Limits:</strong> It is a teaching game. There is no data yet on how real players do.</p>
+    <p class="links"><a class="button" href="https://khushkelowna.github.io/find-the-bug/">Play the game<span class="vh">: Find the Bug</span></a> <a href="https://github.com/KhushKelowna/find-the-bug">Code<span class="vh">: Find the Bug</span></a></p>
+  </article>
+
+</section>
+
+</main>
+
+<footer>
+  <div>
+    <h2>How I work with AI</h2>
+    <p>I set the goals and the rules, and Claude Code writes most of the code. All the data in these projects is synthetic or public. The numbers come from each project’s own published results, as of 23 December 2026.</p>
+  </div>
+  <p class="links"><a class="button" href="https://www.linkedin.com/in/khushmeetpal-singh/">Connect on LinkedIn</a> <a href="../">Back to the front page</a></p>
+</footer>
+</body>
+</html>
