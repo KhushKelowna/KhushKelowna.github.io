@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>Case studies, Khushmeetpal Singh</title>
-<meta name="claude:search" content="Eighteen short case studies from a QA lead's portfolio, grouped by the question a leader would ask. Each gives the problem, the approach, the result, the limits and links to the demo and code. Bright yellow header, large key figures and plain columns of text.">
+<meta name="claude:search" content="Nineteen short case studies from a QA lead's portfolio, grouped by the question a leader would ask. Each gives the problem, the approach, the result, the limits and links to the demo and code. Bright yellow header, large key figures and plain columns of text.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Eighteen short case studies on AI and software quality: the problem, the approach, the result and the limits of each.">
+<meta name="description" content="Nineteen short case studies on AI and software quality: the problem, the approach, the result and the limits of each.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Case studies, Khushmeetpal Singh">
-<meta property="og:description" content="Eighteen short case studies on AI and software quality: the problem, the approach, the result and the limits of each.">
+<meta property="og:description" content="Nineteen short case studies on AI and software quality: the problem, the approach, the result and the limits of each.">
 <meta property="og:url" content="https://khushkelowna.github.io/case-studies/">
 <meta property="og:image" content="https://khushkelowna.github.io/img/share.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -27,7 +27,7 @@
     <span><a href="https://www.linkedin.com/in/khushmeetpal-singh/">LinkedIn</a> <a href="https://github.com/KhushKelowna">GitHub</a></span>
   </nav>
   <div class="opening">
-    <h1>18 case studies in AI and software quality</h1>
+    <h1>19 case studies in AI and software quality</h1>
     <p>Each one takes about a minute: the problem, the approach, the result and what the result doesn’t prove. They are grouped by the question a leader would ask.</p>
   </div>
   <nav class="contents" aria-label="Case studies">
@@ -46,6 +46,7 @@
           <li><a href="#exploratory-tester">AI exploratory tester</a></li>
           <li><a href="#ai-evaluations">AI evaluations</a></li>
           <li><a href="#ai-red-team">AI agent red team</a></li>
+          <li><a href="#ai-security-review">AI agent security review</a></li>
           <li><a href="#ai-tutor">AI tutor quality lab</a></li>
         </ul>
       </li>
@@ -175,7 +176,7 @@
       <div><h4>Approach</h4><p>Three AI features are scored against prepared questions and expected behaviour. I graded 50 answers myself without seeing the AI judge’s verdicts, then the two were compared.</p></div>
       <div><h4>Result</h4><p>Most of the answers were good, so a judge that passed everything would also have scored 90%. After allowing for chance, agreement was only 0.26, and 0.6 was needed. The judge was too strict, so its grades raise a warning and never block a change. By that strict count, the question-answering feature passed 84% of 64 questions.</p></div>
     </div>
-    <p class="limit"><strong>Limits:</strong> One person graded 50 answers. The weekly live run on 20 December failed when the test designer’s replies got less reliable, and that is still open.</p>
+    <p class="limit"><strong>Limits:</strong> One person graded 50 answers. The weekly live run on 20 December failed when the test designer’s replies got less reliable. A fix passed one live run on 23 December, and the next weekly run has yet to confirm it.</p>
     <p class="links"><a class="button" href="https://github.com/KhushKelowna/qa-ai-evals">Code and results<span class="vh">: AI evaluations</span></a></p>
   </article>
 
@@ -194,6 +195,23 @@
     </div>
     <p class="limit"><strong>Limits:</strong> The guardrails were built after seeing these attacks, so zero is no promise about new ones. It covers one AI model.</p>
     <p class="links"><a class="button" href="https://github.com/KhushKelowna/qa-agent-redteam/blob/main/docs/red-team-report.md">Red-team report<span class="vh">: AI agent red team</span></a> <a href="https://github.com/KhushKelowna/qa-agent-redteam">Code<span class="vh">: AI agent red team</span></a></p>
+  </article>
+
+  <article id="ai-security-review">
+    <div class="top">
+      <div>
+        <p class="name">AI agent security review</p>
+        <h3>Every attack was stopped, and the answer was still no-go</h3>
+      </div>
+      <p class="figure"><strong>32 of 32</strong> attacks stopped, and still not ready to launch</p>
+    </div>
+    <div class="parts">
+      <div><h4>Problem</h4><p>A bank won’t let an AI agent move money because its instructions tell it to behave. It wants proof that the agent can’t do harm, even when someone tricks it.</p></div>
+      <div><h4>Approach</h4><p>The review assumes the AI has already been tricked, and tests the code around it. A made-up travel agent faced 32 attacks and 12 ordinary requests. Each of its 8 protections was also switched off in turn, to prove it matters.</p></div>
+      <div><h4>Result</h4><p>All 32 attacks were stopped and all 12 ordinary requests worked. The verdict is still no-go: six things a bank would insist on aren’t done. Building it turned up six problems. Five are fixed, including a phishing test that could never fail.</p></div>
+    </div>
+    <p class="limit"><strong>Limits:</strong> The bank is made up, and no real bank has reviewed this. No live AI model was attacked here. The open problem is that two payments at the same moment could both pass a limit.</p>
+    <p class="links"><a class="button" href="https://khushkelowna.github.io/ai-agent-security-review/">Live review<span class="vh">: AI agent security review</span></a> <a href="https://github.com/KhushKelowna/ai-agent-security-review">Code<span class="vh">: AI agent security review</span></a></p>
   </article>
 
   <article id="ai-tutor">
@@ -266,9 +284,9 @@
     <div class="parts">
       <div><h4>Problem</h4><p>When a bug reaches customers, the team needs a test that would have caught it and an honest reason why nothing did. A test that merely fails proves very little.</p></div>
       <div><h4>Approach</h4><p>Claude gets the bug report and the code as it was that day, and writes one test. The test must fail on the broken version and pass on the real fix. Claude is never told about that second check.</p></div>
-      <div><h4>Result</h4><p>It caught 8 of 9 real bugs from this lab and raised no false alarm on three reports that weren’t bugs. In 6 of the 9, existing tests already ran the faulty line, so a coverage report would have called it tested.</p></div>
+      <div><h4>Result</h4><p>It caught 8 of 9 real bugs from this lab and raised no false alarm on three reports that weren’t bugs. In 6 of the 9, existing tests already ran the faulty line, so coverage alone would have missed it. The first live report, on 23 December, was reproduced in two minutes and fixed the same day.</p></div>
     </div>
-    <p class="limit"><strong>Limits:</strong> Nine bugs from small projects by one author. That shows the approach can work. It doesn’t predict a success rate elsewhere.</p>
+    <p class="limit"><strong>Limits:</strong> Nine bugs and one live report, all from small projects by one author. That doesn’t predict a success rate elsewhere.</p>
     <p class="links"><a class="button" href="https://khushkelowna.github.io/bug-to-test/">Live results<span class="vh">: Bug to test</span></a> <a href="https://github.com/KhushKelowna/bug-to-test">Code<span class="vh">: Bug to test</span></a></p>
   </article>
 
