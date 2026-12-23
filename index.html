@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Khushmeetpal Singh, QA Lead</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="QA Lead with 12+ years in test automation. Five AI testing projects, each with a one-minute story and a live demo.">
+<meta name="claude:search" content="A QA lead's portfolio front page. Five AI testing projects, each with a one-minute story, a screenshot, a live demo link and the code, then a short list of other projects and contact links. Bright yellow poster look with rows of colourful beetles, one of them walking away.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Khushmeetpal Singh, QA Lead">
+<meta property="og:description" content="Five AI testing projects, each with a one-minute story and a live demo.">
+<meta property="og:url" content="https://khushkelowna.github.io/">
+<meta property="og:image" content="https://khushkelowna.github.io/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://khushkelowna.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/rethink-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#projects">Skip to the projects</a>
+
+<header class="hero">
+  <nav aria-label="Main">
+    <strong>Khushmeetpal Singh</strong>
+    <span><a href="https://www.linkedin.com/in/khushmeetpal-singh/">LinkedIn</a> <a href="https://github.com/KhushKelowna">GitHub</a></span>
+  </nav>
+  <div class="poster">
+    <div class="pitch">
+      <h1>I lead QA and build AI that finds bugs</h1>
+      <p>I’m a QA Lead with more than 12 years in test automation. These five projects show how I use AI in testing, and how I check that it can be trusted. Each one takes about a minute to read and has a live demo.</p>
+      <a class="button" href="#projects">See the five projects</a>
+    </div>
+    <figure>
+      <img class="swarm" src="img/beetles.svg" width="750" height="640" alt="Four rows of colourful beetles with one empty place.">
+      <img class="escaped" src="img/escaped.svg" width="120" height="134" alt="A red beetle walking away from the rows.">
+      <figcaption>20 bugs hidden in an app. AI found 19. <a href="#exploratory-tester">See which one got away</a></figcaption>
+    </figure>
+  </div>
+</header>
+
+<main id="projects">
+  <article id="exploratory-tester">
+    <a class="shot" href="https://khushkelowna.github.io/ai-exploratory-tester/" tabindex="-1" aria-hidden="true"><img src="img/explorer.webp" width="1600" height="1000" alt=""></a>
+    <div>
+      <p class="name">AI exploratory tester</p>
+      <h2>AI found 19 of the 20 bugs hidden in an app</h2>
+      <p>Good testers explore. They try odd things and notice what looks wrong. I wanted to measure how well AI does that.</p>
+      <p>So there is a small rental shop with 20 bugs planted in it. Claude gets the shop’s rules and a browser, and isn’t told whether the app has any bugs. Each report it files is then replayed with the bugs fixed one at a time, which proves which bug it really found.</p>
+      <p>The first round caught 6. With tighter instructions and a newer model, the second caught 19, with one false alarm. The one it missed was the only bug that no written rule covered, and that is where I would still put a human tester.</p>
+      <p class="links"><a class="button" href="https://khushkelowna.github.io/ai-exploratory-tester/">Open the live demo<span class="vh"> of the AI exploratory tester</span></a> <a href="https://github.com/KhushKelowna/ai-exploratory-tester">Code<span class="vh"> of the AI exploratory tester</span></a></p>
+    </div>
+  </article>
+
+  <article id="release-readiness">
+    <a class="shot" href="https://khushkelowna.github.io/release-readiness-copilot/" tabindex="-1" aria-hidden="true"><img src="img/copilot.webp" width="1600" height="1000" alt="" loading="lazy"></a>
+    <div>
+      <p class="name">Release readiness copilot</p>
+      <h2>Can we ship today? One page gives the answer</h2>
+      <p>Before a release, someone has to gather the test results, the security results and the delivery numbers, then stand behind a decision. This page gathers them and answers go, no-go or not enough evidence.</p>
+      <p>Fixed rules make the call, so the same evidence always gives the same answer. Claude only explains the risks in plain words, and its explanation is published only if every number in it matches the evidence. A missing or outdated result never counts as a pass.</p>
+      <p>Its first real answer was no-go. A weekly check of the AI features had failed three days earlier, which was easy to miss because the everyday checks were still green.</p>
+      <p class="links"><a class="button" href="https://khushkelowna.github.io/release-readiness-copilot/">Open the live demo<span class="vh"> of the release readiness copilot</span></a> <a href="https://github.com/KhushKelowna/release-readiness-copilot">Code<span class="vh"> of the release readiness copilot</span></a></p>
+    </div>
+  </article>
+
+  <article id="test-design">
+    <a class="shot" href="https://khushkelowna.github.io/spec-to-test-cases/" tabindex="-1" aria-hidden="true"><img src="img/test-design.webp" width="1600" height="1000" alt="" loading="lazy"></a>
+    <div>
+      <p class="name">AI test design</p>
+      <h2>AI wrote 130 test cases and asked me about 15</h2>
+      <p>Turning requirements into test cases is slow, and it is easy to lose track of which requirement each test covers.</p>
+      <p>Here Claude drafts the test cases. Each one quotes the exact line it tests and carries a confidence score, and a second AI pass challenges it. A person only has to look at the cases the AI is unsure about. For this app that was 15 of 130, and I reviewed those myself.</p>
+      <p>So far 42 of the cases run as automated tests. Some were written by Claude after I put a label on a GitHub issue. The first full run found three real defects in the app, all fixed since.</p>
+      <p class="links"><a class="button" href="https://khushkelowna.github.io/spec-to-test-cases/">Open the live demo<span class="vh"> of AI test design</span></a> <a href="https://github.com/KhushKelowna/spec-to-test-cases">Code<span class="vh"> of AI test design</span></a> <a href="https://github.com/KhushKelowna/flaky-test-radar-e2e">Automated tests</a></p>
+    </div>
+  </article>
+
+  <article id="flaky-test-radar">
+    <a class="shot" href="https://flaky-test-radar.vercel.app/dashboard?project=demo-shop" tabindex="-1" aria-hidden="true"><img src="img/radar.webp" width="1600" height="1000" alt="" loading="lazy"></a>
+    <div>
+      <p class="name">Flaky Test Radar</p>
+      <h2>A dashboard for the tests that cry wolf</h2>
+      <p>A flaky test passes and fails on the same code. People learn to ignore it, and then they ignore the real failures too.</p>
+      <p>The radar collects the results of every automated test run, scores each test, and lists the worst ones first, so a team knows what to fix. It has a web dashboard, a mobile app and a small GitHub add-on that sends the results in.</p>
+      <p>It is also the app that most of my other projects test, so its own bugs get found and fixed in public. The demo uses made-up data from an online shop and refreshes every day.</p>
+      <p class="links"><a class="button" href="https://flaky-test-radar.vercel.app/dashboard?project=demo-shop">Open the live demo<span class="vh"> of Flaky Test Radar</span></a> <a href="https://github.com/KhushKelowna/flaky-test-radar">Code<span class="vh"> of Flaky Test Radar</span></a></p>
+    </div>
+  </article>
+
+  <article id="find-the-bug">
+    <a class="shot" href="https://khushkelowna.github.io/find-the-bug/" tabindex="-1" aria-hidden="true"><img src="img/find-the-bug.webp" width="1600" height="1000" alt="" loading="lazy"></a>
+    <div>
+      <p class="name">Find the Bug</p>
+      <h2>Now you try: find the bug in 90 seconds</h2>
+      <p>Testing is easier to understand once you have done some. In this game, eight tiny apps each state five rules, and each app breaks one of them. You have 90 seconds to find out which.</p>
+      <p>Guessing doesn’t pay. A correct copy of the app runs out of sight next to the broken one, and you only get full points if the bug has really shown itself before you report it.</p>
+      <p>It works on a phone and needs no sign-up. You can turn the clock off.</p>
+      <p class="links"><a class="button" href="https://khushkelowna.github.io/find-the-bug/">Play the game</a> <a href="https://github.com/KhushKelowna/find-the-bug">Code<span class="vh"> of Find the Bug</span></a></p>
+    </div>
+  </article>
+</main>
+
+<section class="more" aria-labelledby="more">
+  <h2 id="more">More from the same lab</h2>
+  <ul>
+    <li><a href="https://khushkelowna.github.io/quality-scorecard/">Quality scorecard</a> A weekly report for leadership: delivery and quality numbers, scored against quarterly goals.</li>
+    <li><a href="https://github.com/KhushKelowna/qa-agent-redteam">AI agent red team</a> 62 attacks on AI agents. 6 got through before I added guardrails, and none after.</li>
+    <li><a href="https://github.com/KhushKelowna/qa-ai-evals">AI evaluations</a> Measures how often AI features answer correctly, and whether an AI judge can be trusted to grade them.</li>
+    <li><a href="https://khushkelowna.github.io/test-strength-checker/">Test strength checker</a> Breaks code on purpose to see if the tests notice. New tests raised the catch rate from 86% to 98%.</li>
+    <li><a href="https://github.com/KhushKelowna/a11y-perf-gates">Accessibility and speed gates</a> Stops a change that makes a site slower or harder to use with a keyboard or screen reader.</li>
+    <li><a href="https://github.com/KhushKelowna/flaky-test-radar-e2e">Self-healing automation</a> Web, API and Android tests. A nightly run repairs broken element names and asks for a review.</li>
+    <li><a href="https://github.com/KhushKelowna/qa-radar-mcp">Test results in Claude</a> Lets Claude look up test results and check for duplicate bugs before filing a new one.</li>
+    <li><a href="https://github.com/KhushKelowna/qa-team-kit">QA team kit</a> A Claude Code plugin that gives any QA team the same test design and automation rules.</li>
+    <li><a href="https://github.com/KhushKelowna/cloud-test-grid">Cloud test grid</a> Splits a test suite across parallel workers. Designed for AWS Lambda and run in its emulator.</li>
+  </ul>
+</section>
+
+<footer>
+  <div>
+    <h2>How I work with AI</h2>
+    <p>I set the goals and the rules, and Claude Code writes most of the code. Automated checks run on every change. When the AI gets something wrong, the project’s notes say so. All the data in these projects is synthetic or public.</p>
+  </div>
+  <p class="links"><a class="button" href="https://www.linkedin.com/in/khushmeetpal-singh/">Connect on LinkedIn</a> <a href="https://github.com/KhushKelowna">All the code on GitHub</a></p>
+</footer>
+</body>
+</html>
