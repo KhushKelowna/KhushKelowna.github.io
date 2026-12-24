@@ -29,7 +29,7 @@
     <div class="pitch">
       <h1>I lead QA and build AI that finds bugs</h1>
       <p>I’m a QA Lead with more than 12 years in test automation. These five projects show how I use AI in testing, and how I check that it can be trusted. Each one takes about a minute to read and has a live demo.</p>
-      <p class="links"><a class="button" href="#projects">See the five projects</a> <a href="case-studies/">Read all 19 case studies</a></p>
+      <p class="links"><a class="button" href="#projects">See the five projects</a> <a href="case-studies/">Read all 20 case studies</a></p>
     </div>
     <figure>
       <img class="swarm" src="img/beetles.svg" width="750" height="640" alt="Four rows of colourful beetles with one empty place.">
@@ -48,6 +48,7 @@
       <p>Good testers explore. They try odd things and notice what looks wrong. I wanted to measure how well AI does that.</p>
       <p>So there is a small rental shop with 20 bugs planted in it. Claude gets the shop’s rules and a browser, and isn’t told whether the app has any bugs. Each report it files is then replayed with the bugs fixed one at a time, which proves which bug it really found.</p>
       <p>The first round caught 6. With tighter instructions and a newer model, the second caught 19, with one false alarm. The one it missed was the only bug that no written rule covered, and that is where I would still put a human tester.</p>
+      <p>In a <a href="https://khushkelowna.github.io/ai-exploratory-tester/effort/">later test</a> on this small app, with one model, high effort beat the default by about two bugs. Maximum effort used nearly twice as much as high and found no more.</p>
       <p class="links"><a class="button" href="https://khushkelowna.github.io/ai-exploratory-tester/">Open the live demo<span class="vh"> of the AI exploratory tester</span></a> <a href="https://github.com/KhushKelowna/ai-exploratory-tester">Code<span class="vh"> of the AI exploratory tester</span></a></p>
     </div>
   </article>
@@ -68,10 +69,10 @@
     <a class="shot" href="https://khushkelowna.github.io/spec-to-test-cases/" tabindex="-1" aria-hidden="true"><img src="img/test-design.webp" width="1600" height="1000" alt="" loading="lazy"></a>
     <div>
       <p class="name">AI test design</p>
-      <h2>AI wrote 130 test cases and asked me about 15</h2>
+      <h2>AI wrote 176 test cases and asked me about 15</h2>
       <p>Turning requirements into test cases is slow, and it is easy to lose track of which requirement each test covers.</p>
-      <p>Here Claude drafts the test cases. Each one quotes the exact line it tests and carries a confidence score, and a second AI pass challenges it. A person only has to look at the cases the AI is unsure about. For this app that was 15 of 130, and I reviewed those myself.</p>
-      <p>So far 42 of the cases run as automated tests. Some were written by Claude after I put a label on a GitHub issue. The first full run found three real defects in the app, all fixed since.</p>
+      <p>Here Claude drafts the test cases. Each one quotes the exact line it tests and carries a confidence score, and a second AI pass challenges it. A person only has to look at the cases the AI is unsure about. For this app that was 15 of 176, and I reviewed those myself.</p>
+      <p>So far 76 of the cases run as automated tests. Some were written by Claude after I put a label on a GitHub issue. The first full run found three real defects in the app and a later one found a fourth, all fixed since.</p>
       <p class="links"><a class="button" href="https://khushkelowna.github.io/spec-to-test-cases/">Open the live demo<span class="vh"> of AI test design</span></a> <a href="https://github.com/KhushKelowna/spec-to-test-cases">Code<span class="vh"> of AI test design</span></a> <a href="https://github.com/KhushKelowna/flaky-test-radar-e2e">Automated tests</a></p>
     </div>
   </article>
@@ -109,7 +110,8 @@
     <li><a href="https://khushkelowna.github.io/bug-to-test/">Bug to test</a> Turns a bug report into the test that should have caught it. It caught 8 of 9 real bugs, with no false alarms.</li>
     <li><a href="https://khushkelowna.github.io/ai-tutor-quality-lab/">AI tutor quality lab</a> Tests a math tutor for wrong answers, giving away the solution and unsafe replies. Two versions, side by side.</li>
     <li><a href="https://khushkelowna.github.io/java-contract-testing/">Java contract testing</a> Stops one team’s change from breaking another team’s service. In a trial, it stopped 17 of 21 harmful changes.</li>
-    <li><a href="https://khushkelowna.github.io/ai-agent-security-review/">AI agent security review</a> Would a bank let this AI agent go live? All 32 attacks were stopped, and the answer was still no-go.</li>
+    <li><a href="https://khushkelowna.github.io/ai-agent-security-review/">AI agent security review</a> Would a bank let this AI agent go live? All 33 attacks were stopped, and the answer was still no-go.</li>
+    <li><a href="https://khushkelowna.github.io/can-you-trust-done/">Can you trust “done”?</a> Checks what an AI says about its own work. One rule cut false all-clears from 25 of 51 sessions to none.</li>
     <li><a href="https://github.com/KhushKelowna/qa-agent-redteam">AI agent red team</a> 62 attacks on AI agents. 6 got through before I added guardrails, and none after.</li>
     <li><a href="https://github.com/KhushKelowna/qa-ai-evals">AI evaluations</a> Measures how often AI features answer correctly, and whether an AI judge can be trusted to grade them.</li>
     <li><a href="https://khushkelowna.github.io/test-strength-checker/">Test strength checker</a> Breaks code on purpose to see if the tests notice. New tests raised the catch rate from 86% to 98%.</li>

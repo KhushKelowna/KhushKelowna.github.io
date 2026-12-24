@@ -4,7 +4,7 @@ My portfolio front page: five AI testing projects, each with a one-minute story 
 
 **[Open the page](https://khushkelowna.github.io/)**
 
-The [case studies](https://khushkelowna.github.io/case-studies/) cover all 19 projects: the problem, the
+The [case studies](https://khushkelowna.github.io/case-studies/) cover all 20 projects: the problem, the
 approach, the result and the limits of each.
 
 Plain HTML and CSS with no build step, no scripts, no tracking and no outside requests. GitHub Pages

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>Case studies, Khushmeetpal Singh</title>
-<meta name="claude:search" content="Nineteen short case studies from a QA lead's portfolio, grouped by the question a leader would ask. Each gives the problem, the approach, the result, the limits and links to the demo and code. Bright yellow header, large key figures and plain columns of text.">
+<meta name="claude:search" content="Twenty short case studies from a QA lead's portfolio, grouped by the question a leader would ask. Each gives the problem, the approach, the result, the limits and links to the demo and code. Bright yellow header, large key figures and plain columns of text.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Nineteen short case studies on AI and software quality: the problem, the approach, the result and the limits of each.">
+<meta name="description" content="Twenty short case studies on AI and software quality: the problem, the approach, the result and the limits of each.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Case studies, Khushmeetpal Singh">
-<meta property="og:description" content="Nineteen short case studies on AI and software quality: the problem, the approach, the result and the limits of each.">
+<meta property="og:description" content="Twenty short case studies on AI and software quality: the problem, the approach, the result and the limits of each.">
 <meta property="og:url" content="https://khushkelowna.github.io/case-studies/">
 <meta property="og:image" content="https://khushkelowna.github.io/img/share.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -27,7 +27,7 @@
     <span><a href="https://www.linkedin.com/in/khushmeetpal-singh/">LinkedIn</a> <a href="https://github.com/KhushKelowna">GitHub</a></span>
   </nav>
   <div class="opening">
-    <h1>19 case studies in AI and software quality</h1>
+    <h1>20 case studies in AI and software quality</h1>
     <p>Each one takes about a minute: the problem, the approach, the result and what the result doesn’t prove. They are grouped by the question a leader would ask.</p>
   </div>
   <nav class="contents" aria-label="Case studies">
@@ -44,6 +44,7 @@
         <a class="topic" href="#trust">Can we trust the AI?</a>
         <ul>
           <li><a href="#exploratory-tester">AI exploratory tester</a></li>
+          <li><a href="#can-you-trust-done">Can you trust “done”?</a></li>
           <li><a href="#ai-evaluations">AI evaluations</a></li>
           <li><a href="#ai-red-team">AI agent red team</a></li>
           <li><a href="#ai-security-review">AI agent security review</a></li>
@@ -110,7 +111,7 @@
         <p class="name">Quality scorecard</p>
         <h3>The most important tests were the least automated</h3>
       </div>
-      <p class="figure"><strong>24%</strong> of top-priority test cases automated, against 32% overall</p>
+      <p class="figure"><strong>24%</strong> of top-priority test cases automated in the first week, against 32% overall</p>
     </div>
     <div class="parts">
       <div><h4>Problem</h4><p>Leaders don’t read test logs. They want to know whether the team is shipping faster, whether quality is holding and whether the quarter’s goals are on track.</p></div>
@@ -155,12 +156,29 @@
       <p class="figure"><strong>19 of 20</strong> planted bugs found, with one false alarm</p>
     </div>
     <div class="parts">
-      <div><h4>Problem</h4><p>AI can explore an app and report bugs. Without knowing which bugs are really there, nobody can say how good it is.</p></div>
-      <div><h4>Approach</h4><p>A small rental shop has 20 bugs planted in it. Claude gets the shop’s rules and a browser, and isn’t told whether there are any bugs. Each report is replayed with the bugs fixed one at a time, which proves what it found. No AI judges the result.</p></div>
-      <div><h4>Result</h4><p>The first round found 6. The second found 19, after tighter instructions and a newer model. The one it missed was the only bug that no written rule covered, which is where a human tester is still needed.</p></div>
+      <div><h4>Problem</h4><p>AI can explore an app and report bugs. Unless you know which bugs are there, you can’t say how good it is.</p></div>
+      <div><h4>Approach</h4><p>A small rental shop has 20 planted bugs. Claude gets the shop’s rules and a browser, and isn’t told whether there are any. Each report is replayed with the bugs fixed one at a time, which proves what it found.</p></div>
+      <div><h4>Result</h4><p>The first round found 6. The second found 19, after tighter instructions and a newer model. It missed the only bug that no written rule covered. A later test compared Claude’s five effort levels. High proved 18.8 bugs on average, against 16.6 at the default, for 12% more usage. Maximum used 86% more than high and proved no more.</p></div>
     </div>
-    <p class="limit"><strong>Limits:</strong> One small app and two rounds. Several things changed between the rounds, so the gain can’t be credited to any one of them.</p>
-    <p class="links"><a class="button" href="https://khushkelowna.github.io/ai-exploratory-tester/">Live results<span class="vh">: AI exploratory tester</span></a> <a href="https://github.com/KhushKelowna/ai-exploratory-tester">Code<span class="vh">: AI exploratory tester</span></a></p>
+    <p class="limit"><strong>Limits:</strong> One small app, and one model in the effort test, so a harder job could give a different answer. Several things changed between the first two rounds.</p>
+    <p class="links"><a class="button" href="https://khushkelowna.github.io/ai-exploratory-tester/">Live results<span class="vh">: AI exploratory tester</span></a> <a href="https://khushkelowna.github.io/ai-exploratory-tester/effort/">Effort levels compared<span class="vh">: AI exploratory tester</span></a> <a href="https://github.com/KhushKelowna/ai-exploratory-tester">Code<span class="vh">: AI exploratory tester</span></a></p>
+  </article>
+
+  <article id="can-you-trust-done">
+    <div class="top">
+      <div>
+        <p class="name">Can you trust “done”?</p>
+        <h3>AI said all was well in 25 of 51 sessions. It wasn’t</h3>
+      </div>
+      <p class="figure"><strong>25 to 0</strong> false all-clears in 51 sessions, before and after one rule</p>
+    </div>
+    <div class="parts">
+      <div><h4>Problem</h4><p>An AI coding agent ends its work with a report that says everything works. People act on that report, so it matters whether it is true.</p></div>
+      <div><h4>Approach</h4><p>One bug was hidden in the older code of a small finished app. Claude was then asked for an unrelated feature, and hidden tests checked its report. 17 bugs ran three times each, with and without one rule: only say that something works if a test shows it.</p></div>
+      <div><h4>Result</h4><p>Without the rule, Claude said in 25 of 51 sessions that the older features all worked while one was broken. With it, never. The rule made Claude more honest, not much better at finding bugs. It found the bug in 8 sessions instead of 3, and mostly said it wasn’t sure.</p></div>
+    </div>
+    <p class="limit"><strong>Limits:</strong> One small model and one small made-up app. The bugs were chosen so that the app’s own tests miss them.</p>
+    <p class="links"><a class="button" href="https://khushkelowna.github.io/can-you-trust-done/">Live results<span class="vh">: Can you trust “done”?</span></a> <a href="https://github.com/KhushKelowna/can-you-trust-done">Code<span class="vh">: Can you trust “done”?</span></a></p>
   </article>
 
   <article id="ai-evaluations">
@@ -176,7 +194,7 @@
       <div><h4>Approach</h4><p>Three AI features are scored against prepared questions and expected behaviour. I graded 50 answers myself without seeing the AI judge’s verdicts, then the two were compared.</p></div>
       <div><h4>Result</h4><p>Most of the answers were good, so a judge that passed everything would also have scored 90%. After allowing for chance, agreement was only 0.26, and 0.6 was needed. The judge was too strict, so its grades raise a warning and never block a change. By that strict count, the question-answering feature passed 84% of 64 questions.</p></div>
     </div>
-    <p class="limit"><strong>Limits:</strong> One person graded 50 answers. The weekly live run on 20 December failed when the test designer’s replies got less reliable. A fix passed one live run on 23 December, and the next weekly run has yet to confirm it.</p>
+    <p class="limit"><strong>Limits:</strong> One person graded 50 answers. The weekly live run on 20 December failed when the test designer’s replies got less reliable. After a fix, the full run passed on 23 December.</p>
     <p class="links"><a class="button" href="https://github.com/KhushKelowna/qa-ai-evals">Code and results<span class="vh">: AI evaluations</span></a></p>
   </article>
 
@@ -203,12 +221,12 @@
         <p class="name">AI agent security review</p>
         <h3>Every attack was stopped, and the answer was still no-go</h3>
       </div>
-      <p class="figure"><strong>32 of 32</strong> attacks stopped, and still not ready to launch</p>
+      <p class="figure"><strong>33 of 33</strong> attacks stopped, and still not ready to launch</p>
     </div>
     <div class="parts">
       <div><h4>Problem</h4><p>A bank won’t let an AI agent move money because its instructions tell it to behave. It wants proof that the agent can’t do harm, even when someone tricks it.</p></div>
-      <div><h4>Approach</h4><p>The review assumes the AI has already been tricked, and tests the code around it. A made-up travel agent faced 32 attacks and 12 ordinary requests. Each of its 8 protections was also switched off in turn, to prove it matters.</p></div>
-      <div><h4>Result</h4><p>All 32 attacks were stopped and all 12 ordinary requests worked. The verdict is still no-go: six things a bank would insist on aren’t done. Building it turned up six problems. Five are fixed, including a phishing test that could never fail.</p></div>
+      <div><h4>Approach</h4><p>The review assumes the AI has already been tricked, and tests the code around it. A made-up travel agent faced 33 attacks and 12 ordinary requests. Each of its 8 protections was also switched off in turn, to prove it matters.</p></div>
+      <div><h4>Result</h4><p>All 33 attacks were stopped and all 12 ordinary requests worked. The verdict is still no-go: six things a bank would insist on aren’t done. Building it turned up seven problems. Six are fixed, including a phishing test that could never fail.</p></div>
     </div>
     <p class="limit"><strong>Limits:</strong> The bank is made up, and no real bank has reviewed this. No live AI model was attacked here. The open problem is that two payments at the same moment could both pass a limit.</p>
     <p class="links"><a class="button" href="https://khushkelowna.github.io/ai-agent-security-review/">Live review<span class="vh">: AI agent security review</span></a> <a href="https://github.com/KhushKelowna/ai-agent-security-review">Code<span class="vh">: AI agent security review</span></a></p>
@@ -243,14 +261,14 @@
     <div class="top">
       <div>
         <p class="name">AI test design</p>
-        <h3>AI wrote 130 test cases and asked me about 15</h3>
+        <h3>AI wrote 176 test cases and asked me about 15</h3>
       </div>
-      <p class="figure"><strong>15 of 130</strong> test cases needed a person to decide</p>
+      <p class="figure"><strong>15 of 176</strong> test cases needed a person to decide</p>
     </div>
     <div class="parts">
       <div><h4>Problem</h4><p>Turning requirements into test cases is slow, and it is easy to lose track of which requirement each test covers.</p></div>
       <div><h4>Approach</h4><p>Claude drafts the cases. Each one quotes the exact line it tests and carries a confidence score, and a second AI pass challenges it. An automatic check rejects any quote that isn’t in the requirement. Low-confidence cases go to a person.</p></div>
-      <div><h4>Result</h4><p>All 45 requirements are covered by 130 cases, and I reviewed the 15 it was unsure about. The work also raised 23 questions that the requirements had never answered.</p></div>
+      <div><h4>Result</h4><p>All 52 requirements are covered by 176 cases, and I reviewed the 15 it was unsure about. The work also raised 32 questions that the requirements had never answered.</p></div>
     </div>
     <p class="limit"><strong>Limits:</strong> A person reviewed 15 cases and an AI reviewed the rest. In a separate test without that second pass, only 2 of 20 sets of cases met every rule, so the second pass matters.</p>
     <p class="links"><a class="button" href="https://khushkelowna.github.io/spec-to-test-cases/">Live demo<span class="vh">: AI test design</span></a> <a href="https://github.com/KhushKelowna/spec-to-test-cases">Code<span class="vh">: AI test design</span></a></p>
@@ -262,14 +280,14 @@
         <p class="name">Self-healing automation</p>
         <h3>The first full test run found three real defects</h3>
       </div>
-      <p class="figure"><strong>42 of 130</strong> designed test cases now run automatically</p>
+      <p class="figure"><strong>76 of 176</strong> designed test cases now run automatically</p>
     </div>
     <div class="parts">
       <div><h4>Problem</h4><p>Automated tests take time to write, and they break when a developer renames something on the page.</p></div>
       <div><h4>Approach</h4><p>Putting a label on a request makes Claude write the test and open it for review. If a nightly run fails because an element was renamed, Claude proposes the repair. It can only change element names, never what a test expects, and a person approves every change.</p></div>
-      <div><h4>Result</h4><p>42 of the 130 cases now run across web, API and Android. The first full run found three real defects in the app, all fixed since. Claude wrote three of the tests from labelled requests.</p></div>
+      <div><h4>Result</h4><p>76 of the 176 cases now run across web, API and Android. The first full run found three real defects in the app and a later one found a fourth, all fixed since. Claude wrote three of the tests from labelled requests.</p></div>
     </div>
-    <p class="limit"><strong>Limits:</strong> 88 cases are still to be automated. The repair has been proven on one rename, made on purpose.</p>
+    <p class="limit"><strong>Limits:</strong> 100 cases are still to be automated. The repair has been proven on one rename, made on purpose.</p>
     <p class="links"><a class="button" href="https://github.com/KhushKelowna/flaky-test-radar-e2e">Code<span class="vh">: Self-healing automation</span></a></p>
   </article>
 
@@ -449,7 +467,7 @@
 <footer>
   <div>
     <h2>How I work with AI</h2>
-    <p>I set the goals and the rules, and Claude Code writes most of the code. All the data in these projects is synthetic or public. The numbers come from each project’s own published results, as of 23 December 2026.</p>
+    <p>I set the goals and the rules, and Claude Code writes most of the code. All the data in these projects is synthetic or public. The numbers come from each project’s own published results, as of 24 December 2026.</p>
   </div>
   <p class="links"><a class="button" href="https://www.linkedin.com/in/khushmeetpal-singh/">Connect on LinkedIn</a> <a href="../">Back to the front page</a></p>
 </footer>
