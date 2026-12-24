@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>Case studies, Khushmeetpal Singh</title>
-<meta name="claude:search" content="Twenty short case studies from a QA lead's portfolio, grouped by the question a leader would ask. Each gives the problem, the approach, the result, the limits and links to the demo and code. Bright yellow header, large key figures and plain columns of text.">
+<meta name="claude:search" content="Twenty-one short case studies from a QA lead's portfolio, grouped by the question a leader would ask. Each gives the problem, the approach, the result, the limits and links to the demo and code. Bright yellow header, large key figures and plain columns of text.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Twenty short case studies on AI and software quality: the problem, the approach, the result and the limits of each.">
+<meta name="description" content="Twenty-one short case studies on AI and software quality: the problem, the approach, the result and the limits of each.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Case studies, Khushmeetpal Singh">
-<meta property="og:description" content="Twenty short case studies on AI and software quality: the problem, the approach, the result and the limits of each.">
+<meta property="og:description" content="Twenty-one short case studies on AI and software quality: the problem, the approach, the result and the limits of each.">
 <meta property="og:url" content="https://khushkelowna.github.io/case-studies/">
 <meta property="og:image" content="https://khushkelowna.github.io/img/share.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -27,7 +27,7 @@
     <span><a href="https://www.linkedin.com/in/khushmeetpal-singh/">LinkedIn</a> <a href="https://github.com/KhushKelowna">GitHub</a></span>
   </nav>
   <div class="opening">
-    <h1>20 case studies in AI and software quality</h1>
+    <h1>21 case studies in AI and software quality</h1>
     <p>Each one takes about a minute: the problem, the approach, the result and what the result doesn’t prove. They are grouped by the question a leader would ask.</p>
   </div>
   <nav class="contents" aria-label="Case studies">
@@ -45,6 +45,7 @@
         <ul>
           <li><a href="#exploratory-tester">AI exploratory tester</a></li>
           <li><a href="#can-you-trust-done">Can you trust “done”?</a></li>
+          <li><a href="#would-the-client-pay">Would the client pay?</a></li>
           <li><a href="#ai-evaluations">AI evaluations</a></li>
           <li><a href="#ai-red-team">AI agent red team</a></li>
           <li><a href="#ai-security-review">AI agent security review</a></li>
@@ -179,6 +180,23 @@
     </div>
     <p class="limit"><strong>Limits:</strong> One small model and one small made-up app. The bugs were chosen so that the app’s own tests miss them.</p>
     <p class="links"><a class="button" href="https://khushkelowna.github.io/can-you-trust-done/">Live results<span class="vh">: Can you trust “done”?</span></a> <a href="https://github.com/KhushKelowna/can-you-trust-done">Code<span class="vh">: Can you trust “done”?</span></a></p>
+  </article>
+
+  <article id="would-the-client-pay">
+    <div class="top">
+      <div>
+        <p class="name">Would the client pay?</p>
+        <h3>An AI approver caught all the broken work, and refused some good work</h3>
+      </div>
+      <p class="figure"><strong>0 of 12</strong> broken deliveries paid for, by either model</p>
+    </div>
+    <div class="parts">
+      <div><h4>Problem</h4><p>An AI can sign off work, but if it misses a fault, broken work goes out. So who checks the approver?</p></div>
+      <div><h4>Approach</h4><p>Four small jobs, each with one correct delivery and three with a known fault. Two Claude models played the client and decided whether to pay, first with tools to run code, then only reading.</p></div>
+      <div><h4>Result</h4><p>Neither model paid for broken work, with or without running code, and each refusal named the fault. The larger model paid for all correct work. The smaller one wrongly refused it 3 times in 8. The AI also found real mistakes in three deliveries I had marked correct.</p></div>
+    </div>
+    <p class="limit"><strong>Limits:</strong> 16 small deliveries, judged once in each setup. I fixed the mistakes the AI found before the final round, so its score on correct work isn’t a blind result.</p>
+    <p class="links"><a class="button" href="https://khushkelowna.github.io/would-the-client-pay/">Live results<span class="vh">: Would the client pay?</span></a> <a href="https://github.com/KhushKelowna/would-the-client-pay">Code<span class="vh">: Would the client pay?</span></a></p>
   </article>
 
   <article id="ai-evaluations">
