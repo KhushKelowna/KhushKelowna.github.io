@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>Case studies, Khushmeetpal Singh</title>
-<meta name="claude:search" content="Twenty-two short case studies from a QA lead's portfolio, grouped by the question a leader would ask. Each gives the problem, the approach, the result, the limits and links to the demo and code. Bright yellow header, large key figures and plain columns of text.">
+<meta name="claude:search" content="Twenty-four short case studies from a QA lead's portfolio, grouped by the question a leader would ask. Each gives the problem, the approach, the result, the limits and links to the demo and code. Bright yellow header, large key figures and plain columns of text.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Twenty-two short case studies on AI and software quality: the problem, the approach, the result and the limits of each.">
+<meta name="description" content="Twenty-four short case studies on AI and software quality: the problem, the approach, the result and the limits of each.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Case studies, Khushmeetpal Singh">
-<meta property="og:description" content="Twenty-two short case studies on AI and software quality: the problem, the approach, the result and the limits of each.">
+<meta property="og:description" content="Twenty-four short case studies on AI and software quality: the problem, the approach, the result and the limits of each.">
 <meta property="og:url" content="https://khushkelowna.github.io/case-studies/">
 <meta property="og:image" content="https://khushkelowna.github.io/img/share.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -27,7 +27,7 @@
     <span><a href="https://www.linkedin.com/in/khushmeetpal-singh/">LinkedIn</a> <a href="https://github.com/KhushKelowna">GitHub</a></span>
   </nav>
   <div class="opening">
-    <h1>22 case studies in AI and software quality</h1>
+    <h1>24 case studies in AI and software quality</h1>
     <p>Each one takes about a minute: the problem, the approach, the result and what the result doesn’t prove. They are grouped by the question a leader would ask.</p>
   </div>
   <nav class="contents" aria-label="Case studies">
@@ -46,6 +46,7 @@
           <li><a href="#exploratory-tester">AI exploratory tester</a></li>
           <li><a href="#can-you-trust-done">Can you trust “done”?</a></li>
           <li><a href="#would-the-client-pay">Would the client pay?</a></li>
+          <li><a href="#ai-quality-monitor">AI quality monitor</a></li>
           <li><a href="#ai-evaluations">AI evaluations</a></li>
           <li><a href="#ai-red-team">AI agent red team</a></li>
           <li><a href="#ai-security-review">AI agent security review</a></li>
@@ -66,6 +67,7 @@
         <ul>
           <li><a href="#test-strength">Test strength checker</a></li>
           <li><a href="#contract-testing">Java contract testing</a></li>
+          <li><a href="#phone-conditions">Android tests under real phone conditions</a></li>
           <li><a href="#accessibility-speed">Accessibility and speed gates</a></li>
           <li><a href="#load-and-failure">Load and failure demo</a></li>
         </ul>
@@ -200,6 +202,23 @@
     <p class="links"><a class="button" href="https://khushkelowna.github.io/would-the-client-pay/">Live results<span class="vh">: Would the client pay?</span></a> <a href="https://github.com/KhushKelowna/would-the-client-pay">Code<span class="vh">: Would the client pay?</span></a></p>
   </article>
 
+  <article id="ai-quality-monitor">
+    <div class="top">
+      <div>
+        <p class="name">AI quality monitor</p>
+        <h3>The worst fault was the one that looked healthy</h3>
+      </div>
+      <p class="figure"><strong>4 of 4</strong> faulty versions caught, with false alarms in at most 2% of healthy runs</p>
+    </div>
+    <div class="parts">
+      <div><h4>Problem</h4><p>An AI assistant can pass every test before release and still get worse later, when its instructions change or its search breaks.</p></div>
+      <div><h4>Approach</h4><p>A made-up plant shop’s assistant is released in four faulty and two harmless versions. A monitor watches its replies and raises an alarm. It also asks its own test questions, where the right answer is known.</p></div>
+      <div><h4>Result</h4><p>Shortened instructions were caught after about 8 replies. Going back to last year’s articles took about 300. That fault made 8 of 20 answers wrong, yet each still cited a source, and only the monitor’s own questions caught it. The first monitor raised a false alarm in every healthy run, so I reset its limits and tested them on new replies.</p></div>
+    </div>
+    <p class="limit"><strong>Limits:</strong> Customer traffic is simulated from recorded replies to 20 questions, so a real monitor would be slower and noisier. Claude wrote the answer key, and no person has checked it.</p>
+    <p class="links"><a class="button" href="https://khushkelowna.github.io/ai-quality-monitor/">Live demo<span class="vh">: AI quality monitor</span></a> <a href="https://github.com/KhushKelowna/ai-quality-monitor">Code<span class="vh">: AI quality monitor</span></a></p>
+  </article>
+
   <article id="ai-evaluations">
     <div class="top">
       <div>
@@ -213,7 +232,7 @@
       <div><h4>Approach</h4><p>Three AI features are scored against prepared questions and expected behaviour. I graded 50 answers myself without seeing the AI judge’s verdicts, then the two were compared.</p></div>
       <div><h4>Result</h4><p>Most of the answers were good, so a judge that passed everything would also have scored 90%. After allowing for chance, agreement was only 0.26, and 0.6 was needed. The judge was too strict, so its grades raise a warning and never block a change. By that strict count, the question-answering feature passed 84% of 64 questions.</p></div>
     </div>
-    <p class="limit"><strong>Limits:</strong> One person graded 50 answers. The weekly live run on 20 December failed when the test designer’s replies got less reliable. After a fix, the full run passed on 23 December.</p>
+    <p class="limit"><strong>Limits:</strong> One person graded 50 answers. The weekly live run on 20 December failed when the test designer’s replies got less reliable. After a fix, the full run passed on 23 December. The 27 December run couldn’t finish because my AI usage limit ran out.</p>
     <p class="links"><a class="button" href="https://github.com/KhushKelowna/qa-ai-evals">Code and results<span class="vh">: AI evaluations</span></a></p>
   </article>
 
@@ -386,6 +405,23 @@
     <p class="links"><a class="button" href="https://khushkelowna.github.io/java-contract-testing/">Live results<span class="vh">: Java contract testing</span></a> <a href="https://github.com/KhushKelowna/java-contract-testing">Code<span class="vh">: Java contract testing</span></a></p>
   </article>
 
+  <article id="phone-conditions">
+    <div class="top">
+      <div>
+        <p class="name">Android tests under real phone conditions</p>
+        <h3>Bad hotel Wi-Fi crashed an app that passed its tests</h3>
+      </div>
+      <p class="figure"><strong>3</strong> real bugs found that the app’s existing tests had missed</p>
+    </div>
+    <div class="parts">
+      <div><h4>Problem</h4><p>Most app tests run on a perfect connection. People use phones on planes, on hotel Wi-Fi and with very large text.</p></div>
+      <div><h4>Approach</h4><p>17 tests put the Flaky Test Radar app through those conditions on an Android emulator. A stand-in server goes slow, silent or wrong on demand, so each failure can be repeated.</p></div>
+      <div><h4>Result</h4><p>A Wi-Fi sign-in page crashed the app. A silent server left it loading forever. A late answer showed one project’s tests under another project’s name. All three are fixed, and the tests now run whenever the mobile app changes. To check the tests themselves, 12 bugs were put in on purpose, and all 12 were caught. Running every test 20 times gave no random failures.</p></div>
+    </div>
+    <p class="limit"><strong>Limits:</strong> One app on one Android emulator, with no physical phones and no iPhone. Changing the text size while a test is open still sends the app back to its list.</p>
+    <p class="links"><a class="button" href="https://github.com/KhushKelowna/mobile-ai-testing">Code and results<span class="vh">: Android tests under real phone conditions</span></a></p>
+  </article>
+
   <article id="accessibility-speed">
     <div class="top">
       <div>
@@ -503,7 +539,7 @@
 <footer>
   <div>
     <h2>How I work with AI</h2>
-    <p>I set the goals and the rules, and Claude Code writes most of the code. All the data in these projects is synthetic or public. The numbers come from each project’s own published results, as of 24 December 2026.</p>
+    <p>I set the goals and the rules, and Claude Code writes most of the code. All the data in these projects is synthetic or public. The numbers come from each project’s own published results, as of 30 December 2026.</p>
   </div>
   <p class="links"><a class="button" href="https://www.linkedin.com/in/khushmeetpal-singh/">Connect on LinkedIn</a> <a href="../">Back to the front page</a></p>
 </footer>
